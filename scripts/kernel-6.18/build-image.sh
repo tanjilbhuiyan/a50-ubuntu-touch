@@ -30,3 +30,5 @@ BUILD_NUMBER=${BUILD_NUMBER:-100} bash scripts/release/build-rootfs-image.sh --d
     --package-bundle "$HERE/dl/validated-packages" --out "$HERE/out" --cache "$HERE/dl" --size 6G --devel \
     --rootfs-url "https://github.com/sadatdaniel/a50-ubuntu-touch/releases/download/inputs-20261223/$ROOTFS" \
     --rootfs-sha256 "$(grep " $ROOTFS\$" "$HERE/dl/release-inputs-20261223/SHA256SUMS" | cut -d' ' -f1)"
+e2fsck -fn out/rootfs.img
+(cd out && sha256sum rootfs.img | tee rootfs.img.sha256)
