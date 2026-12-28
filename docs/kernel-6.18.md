@@ -13,6 +13,8 @@ The kernel, its patches and its own one-command build:
 - `overlay/system/usr/share/repowerd/device-configs/config-a50.xml`: brightness steps for the 6.18 panel driver, needed for
   automatic brightness.
 - `overlay/system/etc/tmpfiles.d/a50-media.conf`: shows the memory card in the File Manager.
+- `overlay/system/usr/local/bin/a50-container-prepare.sh`: the zram line without `max_comp_streams`, which 6.18 no longer has. With it
+  Android sets up no swap at all. The swap itself works on 6.18 (set up by hand); this line is not started on a phone yet.
 - `scripts/kernel-6.18/`: the image build below.
 
 ## Build the image
@@ -59,6 +61,5 @@ A first installation from stock Android with this kernel has not been tried.
 
 ## Known defects
 
-- No zram swap: the fstab line in `a50-container-prepare.sh` uses `max_comp_streams`, which 6.18 no longer has.
 - Suspend is switched off on the kernel's command line (`systemd.mask=sleep.target`), because the phone does not wake from deep sleep.
 - Everything on the kernel side: [parity register](https://github.com/tanjilbhuiyan/a50-kernel-6.18/blob/main/docs/11-parity.md).

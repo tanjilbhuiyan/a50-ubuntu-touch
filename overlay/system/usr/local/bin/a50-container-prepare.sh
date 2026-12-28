@@ -41,7 +41,7 @@ fi
 src="$V/etc/fstab.exynos9610"
 if [ -r "$src" ] && [ ! -s "$D/fstab.exynos9610.zram" -o "$src" -nt "$D/fstab.exynos9610.zram" ]; then
     cp "$src" "$D/fstab.exynos9610.zram.tmp"
-    printf '\n/dev/block/zram0 none swap defaults zramsize=2952790016,max_comp_streams=8\n' \
+    printf '\n/dev/block/zram0 none swap defaults zramsize=2952790016\n' \
         >> "$D/fstab.exynos9610.zram.tmp"
     mv "$D/fstab.exynos9610.zram.tmp" "$D/fstab.exynos9610.zram"
     log "generated fstab.exynos9610.zram"
