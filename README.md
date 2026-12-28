@@ -9,6 +9,9 @@ Foundation or by Samsung. Built the way UBports community ports are built - a
 - and packaged as a single recovery-flashable zip, because this device has no
 fastboot.
 
+> **This branch (`a50-618-daily`) is for the Linux 6.18 kernel**, not the 4.14 kernel described below. Build and install:
+> [docs/kernel-6.18.md](docs/kernel-6.18.md).
+
 > **Development port, not a stable release.** Start at the
 > [current handoff](docs/SESSION-HANDOFF-23.md) and the [plan for becoming an
 > official UBports port](docs/official-port-plan.md). Published ZIPs predate the
