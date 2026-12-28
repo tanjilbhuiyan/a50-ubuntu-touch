@@ -13,8 +13,8 @@ The kernel, its patches and its own one-command build:
 - `overlay/system/usr/share/repowerd/device-configs/config-a50.xml`: brightness steps for the 6.18 panel driver, needed for
   automatic brightness.
 - `overlay/system/etc/tmpfiles.d/a50-media.conf`: shows the memory card in the File Manager.
-- `overlay/system/usr/local/bin/a50-container-prepare.sh`: the zram line without `max_comp_streams`, which 6.18 no longer has. With it
-  Android sets up no swap at all. The swap itself works on 6.18 (set up by hand); this line is not started on a phone yet.
+- `overlay/system/usr/local/bin/a50-container-prepare.sh`: sets up the zram swap itself. Android 11 needs `max_comp_streams` for it, which 6.18
+  no longer has, and then sets up no swap at all. Tested on the phone with kernel 6.18.70.
 - `scripts/kernel-6.18/`: the image build below.
 
 ## Build the image
